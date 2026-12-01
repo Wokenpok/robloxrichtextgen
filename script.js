@@ -275,7 +275,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let charColorDirty = false;
     let charColorLastShown = null;
-    let lastAppliedCharColor = null;
     let charFontDirty = false;
     let charFontSizeDirty = false;
     let charWeightDirty = false;
