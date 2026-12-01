@@ -241,10 +241,11 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     elements.fontFamily.innerHTML = '';
+    elements.fontFamily.add(new Option('— Default —', ''));
     ALL_FONTS.forEach(font => {
         elements.fontFamily.add(new Option(font, font));
     });
-    elements.fontFamily.value = 'SpecialElite';
+    elements.fontFamily.value = '';
 
     ALL_FONTS.forEach(font => {
         elements.charFont.add(new Option(font, font));
@@ -2236,7 +2237,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const metricsCache = new Map();
         const measure = (ch, rawIndex) => {
             const perFont = charFont[rawIndex];
-            const fontName = perFont || globalFontName || 'SpecialElite';
+            const fontName = perFont || globalFontName || 'Arial';
             const isBold = charBold[rawIndex] !== undefined ? !!charBold[rawIndex] : !!globalBold;
             const isItalic = charItalic[rawIndex] !== undefined ? !!charItalic[rawIndex] : !!globalItalic;
             const size = isFontSizeEnabled() && charFontSize[rawIndex] !== undefined
@@ -2404,7 +2405,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const isSmall = charSmallcaps[g.index] !== undefined ? !!charSmallcaps[g.index] : !!globalSmallcaps;
 
             const perFont = charFont[g.index];
-            const fontName = perFont || options.globalFontName || 'SpecialElite';
+            const fontName = perFont || options.globalFontName || 'Arial';
             const fontFamily = fontFamilyFor(fontName);
             const charSize = isFontSizeEnabled() && charFontSize[g.index] !== undefined
                 ? charFontSize[g.index]
@@ -4039,8 +4040,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const desiredKeys = [];
             const desiredOpen = [];
 
-            desiredKeys.push('font:' + p.font);
-            desiredOpen.push({ open: '<font face=\'' + p.font + '\'>', close: '</font>' });
+            if (p.font) {
+                desiredKeys.push('font:' + p.font);
+                desiredOpen.push({ open: '<font face=\'' + p.font + '\'>', close: '</font>' });
+            }
 
             if (p.weight) {
                 desiredKeys.push('weight:' + p.weight);
@@ -4888,8 +4891,9 @@ document.addEventListener('DOMContentLoaded', function () {
             elements.gradientControls.style.display = 'none';
         } else {
             const isSolid = elements.colorMode.value === 'solid';
+            const isNone = elements.colorMode.value === 'none';
             elements.solidControls.classList.toggle('hidden', !isSolid);
-            elements.gradientControls.style.display = isSolid ? 'none' : 'block';
+            elements.gradientControls.style.display = (isSolid || isNone) ? 'none' : 'block';
         }
     }
 
@@ -4900,8 +4904,9 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
         const isSolid = this.value === 'solid';
+        const isNone = this.value === 'none';
         elements.solidControls.classList.toggle('hidden', !isSolid);
-        elements.gradientControls.style.display = isSolid ? 'none' : 'block';
+        elements.gradientControls.style.display = (isSolid || isNone) ? 'none' : 'block';
         syncGradientTypeFromMode();
         toggleGradientColorControls();
         generate();
