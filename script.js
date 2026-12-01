@@ -164,6 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
         charEditorClose: $('charEditorClose'),
         charColor: $('charColor'),
         charColorHex: $('charColorHex'),
+        charUseColor: $('charUseColor'),
         charFontTransparency: $('charFontTransparency'),
         charBold: $('charBold'),
         charItalic: $('charItalic'),
@@ -3521,7 +3522,7 @@ document.addEventListener('DOMContentLoaded', function () {
             selectedChars.forEach(i => { charFontSize[i] = chosenSize; });
         }
 
-        if (charColorDirty || charColorLastShown === null) {
+        if (elements.charUseColor.checked && (charColorDirty || charColorLastShown === null)) {
             selectedChars.forEach(i => { charColors[i] = color; });
             charColorLastShown = color;
             charColorDirty = false;
