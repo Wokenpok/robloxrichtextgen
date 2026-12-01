@@ -145,6 +145,7 @@ document.addEventListener('DOMContentLoaded', function () {
         fontSize: $('fontSize'),
         fontSizeValue: $('fontSizeValue'),
         preview: $('preview'),
+        previewAlign: $('previewAlign'),
         previewLarge: $('previewLarge'),
         previewOverlay: $('previewOverlay'),
         previewExpandBtn: $('previewExpandBtn'),
@@ -274,6 +275,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let charColorDirty = false;
     let charColorLastShown = null;
+    let lastAppliedCharColor = null;
     let charFontDirty = false;
     let charFontSizeDirty = false;
     let charWeightDirty = false;
@@ -2263,7 +2265,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const flushGlyphLine = () => {
             const lineW = Math.min(gLineWidth, maxWidth);
-            const startX = padding + Math.max(0, (maxWidth - lineW) / 2);
+            const align = elements.previewAlign ? elements.previewAlign.value : 'center';
+            const freeSpace = Math.max(0, maxWidth - lineW);
+            const startX = padding + (align === 'left' ? 0 : align === 'right' ? freeSpace : freeSpace / 2);
 
             let cursorX = startX;
             gLine.forEach(g => {
@@ -2301,6 +2305,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     const carry = gLine.splice(gLastSpacePos + 1);
                     flushGlyphLine();
                     gLine = carry;
+                    gLine.forEach(gg => {
+                        gg.y = gLineY;
+                        gg.line = gLineIdx;
+                    });
                     gLineWidth = carry.reduce((s, gg) => s + gg.w, 0);
                     gLastSpacePos = -1;
                     for (let i = 0; i < gLine.length; i++) {
@@ -3514,8 +3522,9 @@ document.addEventListener('DOMContentLoaded', function () {
             selectedChars.forEach(i => { charFontSize[i] = chosenSize; });
         }
 
-        if (charColorDirty) {
+        if (charColorDirty || (lastAppliedCharColor !== null && charColorLastShown === null && color === lastAppliedCharColor)) {
             selectedChars.forEach(i => { charColors[i] = color; });
+            lastAppliedCharColor = color;
         }
 
         if (hasFontTrans) {
@@ -5251,6 +5260,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    if (elements.previewAlign) elements.previewAlign.addEventListener('change', generate);
     window.addEventListener('resize', () => { generate(); });
 
     const STATE_KEY = 'richTextGenState';
@@ -5304,7 +5314,8 @@ document.addEventListener('DOMContentLoaded', function () {
             animateStepTime: elements.animateStepTime.value,
             animateStepFrequency: elements.animateStepFrequency.value,
             animateStyleTime: elements.animateStyleTime.value,
-            previewZoom: elements.previewZoom ? elements.previewZoom.value : '1.5'
+            previewZoom: elements.previewZoom ? elements.previewZoom.value : '1.5',
+            previewAlign: elements.previewAlign ? elements.previewAlign.value : 'center'
         };
     }
 
@@ -5397,6 +5408,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (s.animateStepTime !== undefined) { elements.animateStepTime.value = s.animateStepTime; elements.animateStepTimeValue.textContent = s.animateStepTime; }
             if (s.animateStepFrequency !== undefined) elements.animateStepFrequency.value = s.animateStepFrequency;
             if (s.animateStyleTime !== undefined) { elements.animateStyleTime.value = s.animateStyleTime; elements.animateStyleTimeValue.textContent = s.animateStyleTime; }
+            if (s.previewAlign && elements.previewAlign) elements.previewAlign.value = s.previewAlign;
             if (s.previewZoom !== undefined && elements.previewZoom) {
                 elements.previewZoom.value = s.previewZoom;
                 const z = parseFloat(s.previewZoom);
