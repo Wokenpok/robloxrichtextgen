@@ -3522,9 +3522,10 @@ document.addEventListener('DOMContentLoaded', function () {
             selectedChars.forEach(i => { charFontSize[i] = chosenSize; });
         }
 
-        if (charColorDirty || (lastAppliedCharColor !== null && charColorLastShown === null && color === lastAppliedCharColor)) {
+        if (charColorDirty || charColorLastShown === null) {
             selectedChars.forEach(i => { charColors[i] = color; });
-            lastAppliedCharColor = color;
+            charColorLastShown = color;
+            charColorDirty = false;
         }
 
         if (hasFontTrans) {
