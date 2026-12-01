@@ -392,6 +392,14 @@
             </div>
 
             <div class="panel">
+                <div class="preview-toolbar">
+                    <label for="previewAlign">Preview alignment</label>
+                    <select id="previewAlign" aria-label="Preview horizontal text alignment">
+                        <option value="left">Left</option>
+                        <option value="center" selected>Centre</option>
+                        <option value="right">Right</option>
+                    </select>
+                </div>
                 <div class="preview-wrap">
                     <canvas class="preview" id="preview" width="800" height="160" aria-label="Text preview"></canvas>
                     <button type="button" class="preview-expand-btn" id="previewExpandBtn" title="Expand preview"
